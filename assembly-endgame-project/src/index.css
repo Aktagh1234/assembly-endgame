@@ -96,3 +96,21 @@ section.keyboard > button{
   border-radius: 3px;
   cursor: pointer;
 }
+
+section.new-game{
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+section.new-game > button {
+  height: 56px;
+  width: 250px;
+  background-color: #4e8de6;
+  border: 1px solid #d7d7d7;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  color: #262626;
+  cursor: pointer;
+  font-weight: 600;
+}

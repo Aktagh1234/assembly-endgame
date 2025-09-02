@@ -49,6 +49,10 @@ export default function AssemblyEndgame(){
       </section>
       <section className="keyboard">
         {keyboardElements}
+
+      </section>
+      <section className="new-game">
+        <button type="button">New Game</button>
       </section>
     </main>
   )
