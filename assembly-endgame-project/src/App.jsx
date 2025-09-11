@@ -3,8 +3,6 @@ import {languages} from "./languages"
 import clsx from "clsx"
 import {useState} from "react"
 
-
-
 export default function AssemblyEndgame(){
   //state values
   const [currentWord, setCurrentWord] =useState("react")
@@ -15,7 +13,8 @@ export default function AssemblyEndgame(){
     guessedLetters.filter(letter => !currentWord.includes(letter)).length
   const isGameWon = 
     currentWord.split("").every(letter => guessedLetters.includes(letter))
-  const isGameLost = wrongGuessCount >= 8
+  const isGameLost = wrongGuessCount >= languages.length - 1
+  const isGameOver = isGameWon || isGameLost
 
   //static values
   const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -73,28 +72,50 @@ export default function AssemblyEndgame(){
     )
   })
 
-  return(
+  const gameStatusClass = clsx("game-status",{ 
+    won: isGameWon,
+    lost: isGameLost
+  })
+
+  return (
     <main>
       <header>
         <h1>Assembly Endgame Project</h1>
-        <p>Guess the word within 8 attempts to keep the programming world safe from assembly!</p>
+        <p>
+          Guess the word within 8 attempts to keep the programming world safe from assembly!
+        </p>
       </header>
-      <section className="game-status">
-        <h2>You win!</h2>
-        <p>Well Done!</p>
+
+      <section className={gameStatusClass}>
+        {isGameOver && (
+          isGameWon ? (
+            <>
+              <h2>You win!</h2>
+              <p>Well Done!</p>
+            </>
+          ) : (
+            <>
+              <h2>Game Over!</h2>
+              <p>You lose! Better start learning Assembly!</p>
+            </>
+          )
+        )}
       </section>
+
       <section className="language-chips">
         {languageElements}
       </section>
+
       <section className="word">
         {letterElements}
       </section>
+
       <section className="keyboard">
         {keyboardElements}
-
       </section>
+
       <section className="new-game">
-        <button type="button">New Game</button>
+        {isGameOver && <button type="button">New Game</button>}
       </section>
     </main>
   )
